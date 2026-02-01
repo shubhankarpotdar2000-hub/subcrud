@@ -1,0 +1,23 @@
+
+   
+        <div class="card h-100" >
+            <div class="card-header alert-danger">
+                {{cardInfo.title}}
+            </div>
+            <div class="card-body alert-danger">
+                {{cardInfo.info}}
+            </div>
+            <div class="card-footer alert-danger d-flex justify-content-between">
+                <button
+                (click)="onEditcard(cardInfo)"
+                mat-mini-fab color="primary" class="mr-2">
+                    <mat-icon>edit</mat-icon>
+                </button>
+                <button
+                (click)="onRemove(cardInfo.cardId)"
+                mat-mini-fab color="warn" >
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </div>
+        </div>
+   

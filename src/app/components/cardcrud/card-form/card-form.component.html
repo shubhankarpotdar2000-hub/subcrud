@@ -1,0 +1,45 @@
+
+<div class="card">
+    <div class="card-body alert-info">
+        <form #cardForm="ngForm" (ngSubmit)="oncardAdd()">
+            <div class="form-group" >
+                <label for="title">title*</label>
+                <input type="text" class="form-control"
+                required
+                ngModel
+                name="title"
+                #title="ngModel"
+                >
+                <strong class="text-danger" *ngIf="title.touched && title.hasError('required')" >
+                    title is required field..... 
+                </strong>
+            </div>
+
+            <div class="form-group">
+                <label for="info">inFo*</label>
+                <input type="text" class="form-control"
+                required
+                ngModel
+                name="info"
+                #info="ngModel"
+                >
+                <strong class="text-danger" *ngIf="info.touched && info.hasError('required')" >
+                    inFo is required field..... 
+                </strong>
+            </div>
+
+            <div >
+                <button *ngIf="!isInEditMode"
+                 mat-raised-button color="primary" class="w-100">
+                    Add cards..
+                </button>
+                <button
+                (click)="onUpdate()"
+                *ngIf="isInEditMode"
+                 mat-raised-button color="warn" class="w-100" type="button">
+                    Updtae card..
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

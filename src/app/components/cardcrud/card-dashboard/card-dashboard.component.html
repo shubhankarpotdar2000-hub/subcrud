@@ -1,0 +1,30 @@
+<p class="alert alert-danger text-center font-weight-bold">cards crud</p>
+
+<div class="container">
+    <div class="row">
+        <div class="offset-4 col-md-4">
+            <app-card-form
+            (emitAddcard)="getaddcard($event)"
+            >
+
+            </app-card-form>
+        </div>
+    </div>
+    <div class="row mt-5 " *ngIf=" cardArr.length >0 ; else nocards trackBy: trackById" >
+      <div class="col-md-4" *ngFor="let cardInfo of cardArr">
+          <app-card-list
+          [cardInfo]="cardInfo"
+          ></app-card-list>
+      </div>
+
+        
+
+        
+    </div>
+    
+     
+</div>
+
+ <ng-template #nocards>
+        <p class="text-danger alert alert-danger text-center font-weight-bold"> no cards found.... </p>
+      </ng-template>

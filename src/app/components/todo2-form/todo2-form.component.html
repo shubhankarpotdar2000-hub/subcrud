@@ -1,0 +1,29 @@
+<!-- 
+<div class="card">
+    <div class="card-body">
+        <form #todoForm2="ngForm" (ngSubmit)="ontodoAdd()">
+            <div class="form-group">
+                <label for="todoItem">todoItem<sup>*</sup></label>
+                <input type="text" class="form-control"
+                required
+                ngModel
+                name="todoItem"
+                #todoItem="ngModel"
+                >
+                <strong class="text-denger" *ngIf="todoItem.touched && todoItem.hasError('required')">
+                    todoitem is a required field....
+                </strong>
+            </div>
+            <div>
+                <button *ngIf="!isInEditMode"
+                mat-raised-button color="primary" class="w-100">
+                    Add todos
+                </button>
+                <button *ngIf="isInEditMode"
+                 mat-raised-button color="accent" class="w-100" type="button">
+                    Update todos
+                </button>
+            </div>
+        </form>
+    </div>
+</div> -->

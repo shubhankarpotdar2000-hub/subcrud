@@ -1,0 +1,18 @@
+<p class="alert alert-success text-center text-danger font-weight-bold">product-crud !</p>
+
+<div class="container">
+    <div class="row">
+        <div class="offset-4 col-md-4 form">
+            <app-product-form
+            (emitAddproduct)="getaddproduct($event)"
+            ></app-product-form>
+        </div>
+    </div>
+    <div class="row">
+        <div class="offset-2 col-8 list mt-4">
+            <app-product-list
+            [productInfo]="productArr"
+            ></app-product-list>
+        </div>
+    </div>
+</div>

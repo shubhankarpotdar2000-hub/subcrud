@@ -1,0 +1,18 @@
+<p class="alert alert-info text-center font-weight-bold mt-4">
+    student crud 
+</p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-4">
+            <app-student-form
+            (emitstdadd)="getstdadd($event)"
+            ></app-student-form>
+        </div>
+        <div class="col-md-8">
+            <app-student-list
+            [stdInfo]="stdArr"
+            ></app-student-list>
+        </div>
+    </div>
+</div>

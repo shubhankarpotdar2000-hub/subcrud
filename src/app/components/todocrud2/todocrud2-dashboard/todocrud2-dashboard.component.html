@@ -1,0 +1,16 @@
+<p class="alert alert-success text-center mt-4">todocrud2--- using matdialog ... !</p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            <app-todocrud2-form
+            (emitAddtodo)="getAddtodo($event)"
+            ></app-todocrud2-form>
+        </div>
+        <div class="col-md-6">
+            <app-todocrud2-list
+            [todoInfo]="todoArr2"
+            ></app-todocrud2-list>
+        </div>
+    </div>
+</div>

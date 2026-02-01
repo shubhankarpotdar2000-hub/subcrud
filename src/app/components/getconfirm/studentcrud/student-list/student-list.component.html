@@ -1,0 +1,37 @@
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>sr.No</th>
+            <th>fullName</th>
+            <th>email</th>
+            <th>contact</th>
+            <th>edit</th>
+            <th>remove</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let s of stdInfo; let i = index; trackBy:trackById">
+            <td>{{i + 1}}</td>
+            <td>{{s.fname}} {{s.lname}}</td>
+            <td>{{s.email}}</td>
+            <td>{{s.contact}}</td>
+            <td>
+                <button
+                (click)="onEditstd(s)"
+                mat-mini-fab color="primary">
+                    <mat-icon>edit</mat-icon>
+                </button>
+               
+            </td>
+            <td>
+                 <button
+                 (click)="onRemovestd(s.stdId)"
+                 mat-mini-fab color="accent">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </td>
+
+        </tr>
+    </tbody>
+</table>

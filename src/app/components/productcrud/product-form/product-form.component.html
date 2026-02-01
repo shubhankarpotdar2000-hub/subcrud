@@ -1,0 +1,61 @@
+<div class="card">
+    <div class="card-body">
+        <form #productForm="ngForm" (ngSubmit)="onproductAdd()">
+            <div class="form-group">
+                <label for="pname">product Name<sup>*</sup></label>
+                <input type="text" class="form-control"
+                required
+                ngModel
+                name="pname"
+                #pname="ngModel"
+                >
+                <strong class="text-danger" *ngIf="pname.touched && pname.hasError('required')">
+                    pname is required field....
+                </strong>
+            </div>
+
+
+            <div class="form-group">
+                <label for="price">price<sup>*</sup></label>
+                <input type="text" class="form-control"
+                required
+                ngModel
+                name="price"
+                #price="ngModel"
+                >
+                <strong class="text-danger" *ngIf="price.touched && price.hasError('required')">
+                    price is required field....
+                </strong>
+            </div>
+
+
+            <div class="form-group">
+                <label for="category">category<sup>*</sup></label>
+                <input type="text" class="form-control"
+                required
+                ngModel
+                name="category"
+                #category="ngModel"
+                >
+                <strong class="text-danger" *ngIf="category.touched && category.hasError('required')">
+                    category is required field....
+                </strong>
+            </div>
+
+            <div>
+                <button 
+                
+                *ngIf="!isInEditMode"
+                 mat-raised-button color="primary" class="w-100">
+                    Add products....
+                </button>
+                <button
+                (click)="onUpdateproduct()"
+                *ngIf="isInEditMode"
+                 mat-raised-button color="warn" class="w-100" type="button">
+                    Update product
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

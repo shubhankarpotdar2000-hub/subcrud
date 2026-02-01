@@ -1,0 +1,43 @@
+<ng-container *ngIf="productInfo.length >0 ; else noProducts">
+
+    
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>sr.No</th>
+            <th>product Name</th>
+            <th>price</th>
+            <th>category</th>
+            <th>Edit</th>
+            <th>Remove</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let p of productInfo; let i = index; trackBy:trackById ">
+            <td>{{i + 1}}</td>
+            <th>{{p.pname}}</th>
+            <th>{{p.price}}</th>
+            <th>{{p.category}}</th>
+            <th>
+                <button 
+                (click)="onEdit(p)"
+                mat-mini-fab color="primary">
+                    <mat-icon>edit</mat-icon>
+                </button>
+            </th>
+            <th>
+                <button
+                (click)="onRemoveproduct(p.id)"
+                mat-mini-fab color="warn">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </th>
+
+        </tr>
+    </tbody>
+</table>
+</ng-container>
+
+<ng-template #noProducts>
+    <p class="alert text-danger font-weight-bold text-center">no products available.........</p>
+</ng-template>
